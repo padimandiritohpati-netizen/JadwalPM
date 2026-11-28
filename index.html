@@ -214,7 +214,7 @@ body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
   print-color-adjust: exact !important;
 }
 #holidayColorMenu {
-  position: fixed; z-index: 100; width: 170px;
+  position: fixed; z-index: 100; width: 190px;
   background: white; border: 1px solid #cbd5e1; border-radius: 10px;
   box-shadow: 0 10px 25px rgba(15,23,42,.2); padding: 6px;
 }
@@ -259,13 +259,13 @@ body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
       <button id="btnOpenNoteModal" class="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-slate-950 font-bold rounded-lg text-xs shadow transition flex items-center gap-1.5 hidden" title="Buka Catatan / Tabel Catatan Libur">
         <i class="fa-solid fa-note-sticky"></i> Note
       </button>
-      <button id="btnSetStartDate" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-lg text-xs shadow transition flex items-center gap-1.5 hidden">
+      <button id="btnSetStartDate" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-lg text-xs shadow transition flex items-center gap-1.5 hidden" title="Atur tanggal Senin sampai Minggu secara manual">
         <i class="fa-solid fa-calendar-days"></i> Tgl 
       </button>
-      <button id="btnSaveStandard" class="px-3 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold rounded-lg text-xs shadow transition flex items-center gap-1.5 hidden" title="Simpan sebagai jadwal standar">
+      <button id="btnSaveStandard" class="px-3 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold rounded-lg text-xs shadow transition flex items-center gap-1.5 hidden" title="Simpan sebagai jadwal standar (termasuk libur pegawai)">
         <i class="fa-solid fa-bookmark"></i> Simpan Master
       </button>
-      <button id="btnLoadStandard" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-lg text-xs shadow transition flex items-center gap-1.5 hidden" title="Muat jadwal standar">
+      <button id="btnLoadStandard" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-lg text-xs shadow transition flex items-center gap-1.5 hidden" title="Muat jadwal standar (termasuk libur pegawai)">
         <i class="fa-solid fa-file-arrow-down"></i> Muat Master
       </button>
       <button id="btnScreenshot" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold shadow transition flex items-center gap-1.5 hidden">
@@ -353,7 +353,6 @@ body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
 
 <div id="outletsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 print-full-width"></div>
 
-<!-- PERBAIKAN: Menambahkan class 'no-print' pada kotak bawah agar tidak ikut tercetak -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2 print-full-width no-print">
   <div class="bg-white border border-slate-400 rounded-xl p-3 shadow-xs font-mono text-[11px]">
     <div class="font-bold text-slate-800 border-b pb-1 mb-2 uppercase flex justify-between items-center">
@@ -379,6 +378,64 @@ body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
 </div>
 </main>
 </div>
+
+<!-- MODAL ATUR TANGGAL MANUAL SENIN - MINGGU -->
+<div id="dateModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 no-print hidden">
+  <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden flex flex-col">
+    <div class="px-5 py-3.5 bg-slate-900 text-white flex justify-between items-center">
+      <h3 class="font-bold text-sm flex items-center gap-2">
+        <i class="fa-solid fa-calendar-days text-amber-400"></i> Atur Tanggal Senin - Minggu
+      </h3>
+      <button id="btnCloseDateModal" class="text-slate-400 hover:text-white text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <form id="manualDatesForm" class="p-4 space-y-4">
+      <p class="text-[11px] text-slate-600 leading-relaxed">
+        Isi tanggal secara manual untuk setiap hari di bawah ini. Seluruh tabel cabang akan otomatis mengikuti tanggal yang diatur di sini.
+      </p>
+      <div class="grid grid-cols-7 gap-1.5 text-center">
+        <div>
+          <label class="block text-[9px] font-extrabold text-slate-700 mb-1">SENIN</label>
+          <input type="text" id="inputDay0" required maxlength="5" class="w-full px-1 py-1.5 text-center text-xs font-bold border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-[9px] font-extrabold text-slate-700 mb-1">SELASA</label>
+          <input type="text" id="inputDay1" required maxlength="5" class="w-full px-1 py-1.5 text-center text-xs font-bold border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-[9px] font-extrabold text-slate-700 mb-1">RABU</label>
+          <input type="text" id="inputDay2" required maxlength="5" class="w-full px-1 py-1.5 text-center text-xs font-bold border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-[9px] font-extrabold text-slate-700 mb-1">KAMIS</label>
+          <input type="text" id="inputDay3" required maxlength="5" class="w-full px-1 py-1.5 text-center text-xs font-bold border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-[9px] font-extrabold text-slate-700 mb-1">JUMAT</label>
+          <input type="text" id="inputDay4" required maxlength="5" class="w-full px-1 py-1.5 text-center text-xs font-bold border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-[9px] font-extrabold text-slate-700 mb-1">SABTU</label>
+          <input type="text" id="inputDay5" required maxlength="5" class="w-full px-1 py-1.5 text-center text-xs font-bold border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-[9px] font-extrabold text-slate-700 mb-1">MINGGU</label>
+          <input type="text" id="inputDay6" required maxlength="5" class="w-full px-1 py-1.5 text-center text-xs font-bold border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none">
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+        <button type="button" id="btnAutoFillDates" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-[11px] rounded-lg transition" title="Isi otomatis berurutan dari tanggal Senin">
+          <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Urutkan dari Senin
+        </button>
+        <button type="submit" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow transition">
+          Terapkan Tanggal
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- MODAL NOTE -->
 <div id="noteModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 no-print hidden">
   <div class="bg-[#fefce8] border-2 border-amber-500 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col">
@@ -562,7 +619,8 @@ Selesai & Simpan
 </button>
 </div>
 <div id="holidayColorMenu" class="hidden no-print">
-  <div class="text-[9px] font-bold text-slate-400 uppercase px-2 py-1 border-b mb-1">Penanda Hari Libur</div>
+  <div class="text-[9px] font-bold text-slate-400 uppercase px-2 py-1 border-b mb-1">Penanda & Tanggal</div>
+  <button type="button" onclick="window.editSingleDayDate()" class="text-indigo-800"><i class="fa-solid fa-calendar-day mr-1.5"></i>Ubah Tanggal Hari Ini</button>
   <button type="button" onclick="window.applyHolidayColor('red')" class="text-red-800"><span class="inline-block w-3 h-3 rounded-sm bg-red-400 border border-red-600 mr-2"></span>Tandai Tanggal Merah</button>
   <button type="button" onclick="window.applyHolidayColor('none')" class="text-slate-700"><span class="inline-block w-3 h-3 rounded-sm bg-white border border-slate-400 mr-2"></span>Hapus Warna</button>
   <div class="border-t my-1"></div>
@@ -666,7 +724,6 @@ Daftar Outlet Aktif
 </div>
 </div>
 </div>
-
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyK-X5hlW07aG_YUq6HBcAxm_IqRDcx_X4-yTJV5YO1pbQ9K8XXSi1CDzgqxoE9hcMF/exec";
 
@@ -677,19 +734,43 @@ let users = JSON.parse(localStorage.getItem('grid_shift_users')) || DEFAULT_USER
 let currentUser = sessionStorage.getItem('grid_shift_current_user') || null;
 
 const DEFAULT_MONTH = "NOVEMBER";
+let currentMonth = localStorage.getItem('grid_shift_month') || DEFAULT_MONTH;
 let startMondayDate = localStorage.getItem('grid_shift_start_date') || "12";
-function getCalculatedDays() {
-let baseNum = parseInt(startMondayDate) || 12;
-return [
-{ name: "SENIN", date: String(baseNum) },
-{ name: "SELASA", date: String(baseNum + 1) },
-{ name: "RABU", date: String(baseNum + 2) },
-{ name: "KAMIS", date: String(baseNum + 3) },
-{ name: "JUMAT", date: String(baseNum + 4) },
-{ name: "SABTU", date: String(baseNum + 5) },
-{ name: "MINGGU", date: String(baseNum + 6) }
-];
+
+const DAY_NAMES = ["SENIN", "SELASA", "RABU", "KAMIS", "JUMAT", "SABTU", "MINGGU"];
+
+function getMaxDaysInCurrentMonth() {
+  const m = (currentMonth || "").toUpperCase().trim();
+  const months30 = ["APRIL", "JUNI", "SEPTEMBER", "NOVEMBER"];
+  if (months30.includes(m)) return 30;
+  if (m === "FEBRUARI") {
+    const year = new Date().getFullYear();
+    const isLeap = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    return isLeap ? 29 : 28;
+  }
+  return 31;
 }
+
+function generateSequentialDates(startVal) {
+  const maxDays = getMaxDaysInCurrentMonth();
+  let baseNum = parseInt(startVal) || 12;
+  if (baseNum < 1) baseNum = 1;
+  if (baseNum > maxDays) baseNum = maxDays;
+  return DAY_NAMES.map((_, idx) => String(((baseNum - 1 + idx) % maxDays) + 1));
+}
+
+let savedCustomDates = JSON.parse(localStorage.getItem('grid_shift_custom_dates') || 'null');
+let customWeekDates = (Array.isArray(savedCustomDates) && savedCustomDates.length === 7)
+  ? savedCustomDates
+  : generateSequentialDates(startMondayDate);
+
+function getCalculatedDays() {
+  return DAY_NAMES.map((name, idx) => ({
+    name: name,
+    date: String(customWeekDates[idx] || "")
+  }));
+}
+
 const DEFAULT_BRANCHES = [
 { id: 'pusat', name: 'PUSAT', theme: 'yellow', hours: ['MASUK JAM 08.00 - 16.00', 'MASUK JAM 08.30 - 16.30|blue', 'MASUK JAM 09.30 - 17.30|pink', 'MASUK JAM 14.00 - 22.00|yellow'] },
 { id: 'mcd', name: 'MCD', theme: 'yellow', hours: ['MASUK JAM 07.30 - 15.30|pink', 'MASUK JAM 08.00 - 16.00', 'MASUK JAM 09.30 - 17.30', 'MASUK JAM 14.00 - 22.00|blue'] },
@@ -719,7 +800,6 @@ const DEFAULT_EMPLOYEES = [
 { name: "SRI", offDay: "SELASA" }, { name: "SURYA", offDay: "SENIN" }, { name: "SYIFA", offDay: "SABTU" },
 { name: "TARISA", offDay: "SABTU" }, { name: "UCCA", offDay: "SELASA" }, { name: "YAYEH", offDay: "MINGGU" }
 ];
-let currentMonth = localStorage.getItem('grid_shift_month') || DEFAULT_MONTH;
 let branches = JSON.parse(localStorage.getItem('grid_shift_branches')) || DEFAULT_BRANCHES;
 let rawEmployees = JSON.parse(localStorage.getItem('grid_shift_employees')) || DEFAULT_EMPLOYEES;
 let employees = rawEmployees.map(emp => {
@@ -737,7 +817,11 @@ let schedule = JSON.parse(localStorage.getItem('grid_shift_schedule')) || {};
 let holidayColors = JSON.parse(localStorage.getItem('grid_shift_holiday_colors')) || {};
 let hiddenNamesState = JSON.parse(localStorage.getItem('grid_shift_hidden_names')) || {};
 let activeHolidayDay = null;
+
+// PENGATURAN MASTER STANDARD (Jadwal & Libur Pegawai)
 let standardSchedule = JSON.parse(localStorage.getItem('grid_shift_standard_schedule')) || null;
+let standardEmployees = JSON.parse(localStorage.getItem('grid_shift_standard_employees')) || null;
+
 let noteContent = localStorage.getItem('grid_shift_note') || "* SETIAP SENIN ESTI MASUK JAM 08.00\nNOTE: * TUKERAN HARUS KONFIRMASI (IZIN) KE MANAJEMEN";
 
 let scratchNotes = JSON.parse(localStorage.getItem('grid_shift_scratch_notes')) || ["", "", "", "", "", "", ""];
@@ -778,6 +862,7 @@ function saveData() {
 sortEmployeesAlphabetically();
 localStorage.setItem('grid_shift_month', currentMonth);
 localStorage.setItem('grid_shift_start_date', startMondayDate);
+localStorage.setItem('grid_shift_custom_dates', JSON.stringify(customWeekDates));
 localStorage.setItem('grid_shift_branches', JSON.stringify(branches));
 localStorage.setItem('grid_shift_employees', JSON.stringify(employees));
 localStorage.setItem('grid_shift_leaves', JSON.stringify(employeeLeaves));
@@ -792,6 +877,7 @@ localStorage.setItem('grid_shift_users', JSON.stringify(users));
 const payload = {
   month: currentMonth,
   startDate: startMondayDate,
+  customWeekDates: customWeekDates,
   branches: branches,
   employees: employees,
   leaves: employeeLeaves,
@@ -802,6 +888,7 @@ const payload = {
   jagaMalam: jagaMalamTextarea.value,
   scratchNotes: scratchNotes,
   standardSchedule: standardSchedule,
+  standardEmployees: standardEmployees,
   users: users
 };
 
@@ -812,7 +899,7 @@ fetch(SCRIPT_URL, {
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify(payload)
 })
-.then(() => setSyncStatus('success', 'Data tersimpan di Google Sheets'))
+.then(() => setSyncStatus('success', 'smpn !'))
 .catch(err => {
   console.error("Gagal sync:", err);
   setSyncStatus('error', 'Gagal kirim ke Google Sheets');
@@ -831,6 +918,11 @@ async function loadDataFromSheets() {
     if (data && Object.keys(data).length > 0) {
       if (data.month) currentMonth = data.month;
       if (data.startDate) startMondayDate = data.startDate;
+      if (Array.isArray(data.customWeekDates) && data.customWeekDates.length === 7) {
+        customWeekDates = data.customWeekDates;
+      } else if (data.startDate) {
+        customWeekDates = generateSequentialDates(data.startDate);
+      }
       if (data.branches) branches = data.branches;
       if (data.employees) employees = data.employees;
       if (data.leaves) employeeLeaves = data.leaves;
@@ -847,6 +939,7 @@ async function loadDataFromSheets() {
         jagaMalamTextarea.value = jagaMalamContent;
       }
       if (data.standardSchedule) standardSchedule = data.standardSchedule;
+      if (data.standardEmployees) standardEmployees = data.standardEmployees;
       if (data.users) {
         users = data.users;
         localStorage.setItem('grid_shift_users', JSON.stringify(users));
@@ -855,7 +948,7 @@ async function loadDataFromSheets() {
       renderOutletsGrid();
       renderSidebar();
       renderKasirPanel();
-      setSyncStatus('success', 'Data terbaru dimuat');
+      setSyncStatus('success', 'dimuat');
     } else {
       setSyncStatus('success', 'Sheets kosong (Menggunakan data lokal)');
     }
@@ -927,6 +1020,7 @@ function isEmployeeOnLeave(empName, dayName) {
   const foundDay = days.find(d => d.name === dayName);
   if (!foundDay) return false;
   const dateNum = parseInt(foundDay.date);
+  if (isNaN(dateNum)) return false;
   const leaves = employeeLeaves.filter(l => l.name.toUpperCase() === empName.toUpperCase());
   if (!leaves || leaves.length === 0) return false;
   for (const leave of leaves) {
@@ -1045,9 +1139,28 @@ function showHolidayColorMenu(dayName, event) {
   const menu = document.getElementById('holidayColorMenu');
   const x = event && Number.isFinite(event.clientX) ? event.clientX : 20;
   const y = event && Number.isFinite(event.clientY) ? event.clientY : 20;
-  menu.style.left = `${Math.max(8, Math.min(x, window.innerWidth - 185))}px`;
-  menu.style.top = `${Math.max(8, Math.min(y, window.innerHeight - 150))}px`;
+  menu.style.left = `${Math.max(8, Math.min(x, window.innerWidth - 205))}px`;
+  menu.style.top = `${Math.max(8, Math.min(y, window.innerHeight - 185))}px`;
   menu.classList.remove('hidden');
+}
+
+function editSingleDayDate() {
+  if (!activeHolidayDay) return;
+  const idx = DAY_NAMES.indexOf(activeHolidayDay);
+  if (idx === -1) return;
+  const currentVal = customWeekDates[idx] || "";
+  const newVal = prompt(`Ubah tanggal untuk hari ${activeHolidayDay} (semua cabang akan mengikuti):`, currentVal);
+  const menu = document.getElementById('holidayColorMenu');
+  if (menu) menu.classList.add('hidden');
+  if (newVal !== null && newVal.trim() !== '') {
+    customWeekDates[idx] = newVal.trim();
+    if (idx === 0) startMondayDate = newVal.trim();
+    cleanupViolations();
+    saveData();
+    renderOutletsGrid();
+    renderSidebar();
+  }
+  activeHolidayDay = null;
 }
 
 function applyHolidayColor(color) {
@@ -1091,6 +1204,7 @@ function toggleHideNamesForDay(isHidden) {
 }
 
 window.showHolidayColorMenu = showHolidayColorMenu;
+window.editSingleDayDate = editSingleDayDate;
 window.applyHolidayColor = applyHolidayColor;
 window.toggleHideNamesForDay = toggleHideNamesForDay;
 
@@ -1142,10 +1256,10 @@ function renderOutletsGrid() {
     <table class="sheet-table">
     <thead>
     <tr class="${dayBgClass} font-bold text-[10px]">
-    ${DAYS.map(d => `<th onclick="window.showHolidayColorMenu('${d.name}', event)" oncontextmenu="window.showHolidayColorMenu('${d.name}', event)" title="Klik untuk menu libur & tutup nama" style="${getHolidayCellStyle(d)}" class="w-[14.28%] text-center align-middle cursor-pointer">${d.name}</th>`).join('')}
+    ${DAYS.map(d => `<th onclick="window.showHolidayColorMenu('${d.name}', event)" oncontextmenu="window.showHolidayColorMenu('${d.name}', event)" title="Klik untuk ubah tanggal, libur & tutup nama" style="${getHolidayCellStyle(d)}" class="w-[14.28%] text-center align-middle cursor-pointer">${d.name}</th>`).join('')}
     </tr>
     <tr class="bg-amber-100/60 font-semibold text-[9px] text-slate-700">
-    ${DAYS.map(d => `<th onclick="window.showHolidayColorMenu('${d.name}', event)" oncontextmenu="window.showHolidayColorMenu('${d.name}', event)" title="Klik untuk menu libur & tutup nama" style="${getHolidayCellStyle(d)}" class="text-center align-middle cursor-pointer">${d.date}</th>`).join('')}
+    ${DAYS.map(d => `<th onclick="window.showHolidayColorMenu('${d.name}', event)" oncontextmenu="window.showHolidayColorMenu('${d.name}', event)" title="Klik untuk ubah tanggal, libur & tutup nama" style="${getHolidayCellStyle(d)}" class="text-center align-middle cursor-pointer">${d.date}</th>`).join('')}
     </tr>
     </thead>
     <tbody>
@@ -1757,31 +1871,43 @@ function setupEventListeners() {
     }
   });
 
+  // Tombol Simpan Master (Menyimpan Jadwal + Libur Pegawai standar)
   document.getElementById('btnSaveStandard').onclick = () => {
     checkAuthBeforeAction(() => {
-      if (confirm('Simpan data sebagai master jadwal?')) {
+      if (confirm('Simpan jadwal dan libur pegawai saat ini sebagai master standar?')) {
         standardSchedule = JSON.parse(JSON.stringify(schedule));
+        standardEmployees = JSON.parse(JSON.stringify(employees));
         localStorage.setItem('grid_shift_standard_schedule', JSON.stringify(standardSchedule));
+        localStorage.setItem('grid_shift_standard_employees', JSON.stringify(standardEmployees));
         saveData();
-        alert('Jadwal saat ini berhasil disimpan sebagai Standar Mingguan!');
+        alert('Jadwal dan standar libur pegawai berhasil disimpan!');
       }
     });
   };
 
+  // Tombol Muat Master (Memulihkan Jadwal + Libur Pegawai standar)
   document.getElementById('btnLoadStandard').onclick = () => {
     checkAuthBeforeAction(() => {
-      const savedStd = localStorage.getItem('grid_shift_standard_schedule') || (standardSchedule ? JSON.stringify(standardSchedule) : null);
-      if (!savedStd) {
+      const savedStdSch = localStorage.getItem('grid_shift_standard_schedule') || (standardSchedule ? JSON.stringify(standardSchedule) : null);
+      const savedStdEmp = localStorage.getItem('grid_shift_standard_employees') || (standardEmployees ? JSON.stringify(standardEmployees) : null);
+      
+      if (!savedStdSch) {
         alert('Belum ada jadwal standar yang tersimpan.');
         return;
       }
-      if (confirm('Muat jadwal standar mingguan?')) {
-        standardSchedule = JSON.parse(savedStd);
+      if (confirm('Muat master jadwal dan libur pegawai standar?')) {
+        standardSchedule = JSON.parse(savedStdSch);
         schedule = JSON.parse(JSON.stringify(standardSchedule));
+        
+        if (savedStdEmp) {
+          standardEmployees = JSON.parse(savedStdEmp);
+          employees = JSON.parse(JSON.stringify(standardEmployees));
+        }
+        
         saveData();
         renderOutletsGrid();
         renderSidebar();
-        alert('Jadwal standar berhasil dimuat!');
+        alert('Jadwal dan libur pegawai standar berhasil dimuat kembali!');
       }
     });
   };
@@ -1814,17 +1940,41 @@ function setupEventListeners() {
     document.getElementById('clipboardStatusInfo').textContent = 'Berhasil ditempel!';
   };
 
+  // Modal & Form Atur Tanggal Manual Senin - Minggu
+  const dateModal = document.getElementById('dateModal');
   document.getElementById('btnSetStartDate').onclick = () => {
     checkAuthBeforeAction(() => {
-      const inputDate = prompt('Masukkan Tanggal Awal Hari Senin:', startMondayDate);
-      if (inputDate !== null && inputDate.trim() !== '') {
-        startMondayDate = inputDate.trim();
-        cleanupViolations();
-        saveData();
-        renderOutletsGrid();
+      for (let i = 0; i < 7; i++) {
+        document.getElementById(`inputDay${i}`).value = customWeekDates[i] || '';
       }
+      dateModal.classList.remove('hidden');
     });
   };
+  document.getElementById('btnCloseDateModal').onclick = () => {
+    dateModal.classList.add('hidden');
+  };
+  document.getElementById('btnAutoFillDates').onclick = () => {
+    const monVal = document.getElementById('inputDay0').value.trim();
+    const generated = generateSequentialDates(monVal);
+    for (let i = 0; i < 7; i++) {
+      document.getElementById(`inputDay${i}`).value = generated[i];
+    }
+  };
+  document.getElementById('manualDatesForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const newDates = [];
+    for (let i = 0; i < 7; i++) {
+      const val = document.getElementById(`inputDay${i}`).value.trim();
+      newDates.push(val || '-');
+    }
+    customWeekDates = newDates;
+    startMondayDate = newDates[0];
+    dateModal.classList.add('hidden');
+    cleanupViolations();
+    saveData();
+    renderOutletsGrid();
+    renderSidebar();
+  });
 
   document.getElementById('btnScreenshot').onclick = function() {
     const captureElement = document.getElementById('captureArea');
@@ -1875,7 +2025,10 @@ function setupEventListeners() {
       idx = (idx - 1 + 12) % 12;
       currentMonth = months[idx];
       monthYearDisplay.textContent = currentMonth;
+      cleanupViolations();
       saveData();
+      renderOutletsGrid();
+      renderSidebar();
     });
   };
 
@@ -1886,7 +2039,10 @@ function setupEventListeners() {
       idx = (idx + 1) % 12;
       currentMonth = months[idx];
       monthYearDisplay.textContent = currentMonth;
+      cleanupViolations();
       saveData();
+      renderOutletsGrid();
+      renderSidebar();
     });
   };
 
